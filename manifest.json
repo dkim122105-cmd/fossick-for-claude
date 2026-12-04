@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-latest.schema.json",
+  "manifest_version": "0.3",
+  "name": "fossick",
+  "display_name": "Fossick",
+  "version": "1.0.0",
+  "description": "Search your own documents from Claude. Fossick searches offline; only the passages you ask about are sent to Claude.",
+  "long_description": "Fossick is an offline semantic search app for the documents on your computer: PDFs, Word files, slides, spreadsheets, emails and notes. This extension lets Claude search the folders you indexed in Fossick, read a file's text, find similar files and list what Fossick can search.\n\nRead-only: it never changes, moves or deletes a file, and it only sees folders you added to Fossick. The extension makes no internet calls; it talks to the Fossick app on your own computer.\n\nFossick searches offline. Only the passages Claude asks for are sent to Claude.\n\nNeeds the Fossick app (free trial or licence) running, with Settings → Preferences → Claude → \"Let Claude search Fossick\" turned on.",
+  "author": {
+    "name": "Fossick",
+    "email": "getfossick@gmail.com",
+    "url": "https://www.getfossick.com"
+  },
+  "homepage": "https://www.getfossick.com",
+  "support": "https://www.getfossick.com",
+  "privacy_policies": ["https://www.getfossick.com/privacy"],
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/server.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/server.cjs"]
+    }
+  },
+  "tools": [
+    { "name": "search", "description": "Search your indexed documents by meaning and keywords; returns passages with file paths." },
+    { "name": "read", "description": "Read one indexed file's text, a page at a time." },
+    { "name": "similar", "description": "Find indexed files most like a given file." },
+    { "name": "folders", "description": "List the folders Fossick has indexed." }
+  ],
+  "keywords": ["search", "documents", "files", "offline", "semantic search", "local", "privacy"],
+  "license": "Proprietary",
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}

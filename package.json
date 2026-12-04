@@ -1,0 +1,25 @@
+{
+  "name": "@fossick/mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fossick for Claude: read-only Claude Desktop extension that searches the Fossick app's local index",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/server.ts --bundle --platform=node --format=cjs --target=node18 --outfile=dist/server.cjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p .",
+    "validate": "mcpb validate manifest.json",
+    "pack": "npm run build && mcpb validate manifest.json && mcpb pack . fossick.mcpb"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^2.1.9"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
